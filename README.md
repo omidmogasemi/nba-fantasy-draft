@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# NBA Fantasy Draft
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React app that displays NBA player statistics and fantasy projections for the 2024-25 season.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Displays all NBA players with 10+ games played and 10+ minutes per game
+- Shows projected fantasy scores based on custom scoring system
+- Real-time stats from the 2024-25 NBA season
+- Sortable table ranked by fantasy score
 
-## React Compiler
+## Fantasy Scoring System
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Points: 1 pt
+- Rebounds: 1.2 pts
+- Assists: 1.5 pts
+- Steals: 3 pts
+- Blocks: 3 pts
+- Turnovers: -1 pt
+- 3-pointers made: 0.5 pts
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (v16 or higher)
+- npm or yarn
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Install dependencies:
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Start the development server:
+```bash
+npm run dev
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Open your browser to the local URL shown (typically http://localhost:5173)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Updating Player Data
+
+Player data is fetched from Basketball Reference and stored in `src/data/players.json`.
+
+To refresh the data:
+
+1. Install Python dependencies:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install pandas lxml html5lib
+```
+
+2. Run the fetch script:
+```bash
+python scripts/fetch_with_pandas.py
+```
+
+3. Clean up duplicates (for players traded mid-season):
+```bash
+python scripts/clean_duplicates.py
+```
+
+## Project Structure
+
+- `src/components/PlayerTable.tsx` - Main table component displaying player stats
+- `src/data/players.json` - NBA player statistics data
+- `scripts/fetch_with_pandas.py` - Script to fetch latest player data
+- `scripts/clean_duplicates.py` - Script to remove duplicate player entries
+
+## Build
+
+To build for production:
+
+```bash
+npm run build
+```
+
+To preview the production build:
+
+```bash
+npm run preview
 ```
