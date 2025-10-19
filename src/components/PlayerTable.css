@@ -52,6 +52,19 @@ h1 {
   color: #1d428a;
 }
 
+.rank {
+  font-weight: 600;
+  color: #666;
+  text-align: center;
+}
+
+.fantasy-score {
+  font-weight: 700;
+  color: #c9082a;
+  background-color: #fff5f5;
+  text-align: center;
+}
+
 @media (max-width: 768px) {
   .player-table {
     font-size: 12px;
