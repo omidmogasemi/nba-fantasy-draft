@@ -39,10 +39,12 @@ const calculateFantasyScore = (player: Player): number => {
 
 const PlayerTable: React.FC = () => {
   const sortedPlayers: PlayerWithFantasy[] = useMemo(() => {
-    const playersWithScores = (playersData as Player[]).map(player => ({
-      ...player,
-      fantasyScore: calculateFantasyScore(player)
-    }));
+    const playersWithScores = (playersData as Player[])
+      .filter(player => player.gp > 10 && player.mpg > 10)
+      .map(player => ({
+        ...player,
+        fantasyScore: calculateFantasyScore(player)
+      }));
 
     return playersWithScores.sort((a, b) => b.fantasyScore - a.fantasyScore);
   }, []);
@@ -58,6 +60,8 @@ const PlayerTable: React.FC = () => {
             <th>Pos</th>
             <th>Age</th>
             <th>Team</th>
+            <th>GP</th>
+            <th>MPG</th>
             <th className="fantasy-score">Fantasy Score</th>
             <th>PTS</th>
             <th>REB</th>
@@ -76,6 +80,8 @@ const PlayerTable: React.FC = () => {
               <td>{player.position}</td>
               <td>{player.age}</td>
               <td>{player.team}</td>
+              <td>{player.gp}</td>
+              <td>{player.mpg.toFixed(1)}</td>
               <td className="fantasy-score">{player.fantasyScore.toFixed(1)}</td>
               <td>{player.pts.toFixed(1)}</td>
               <td>{player.reb.toFixed(1)}</td>
